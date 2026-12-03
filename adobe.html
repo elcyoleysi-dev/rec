@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Adobe</title>
+ <style>
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ body {
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ color: #ffffff;
+ background-color: #1f1d1b;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .backdrop {
+ position: fixed;
+ inset: -20px;
+ z-index: -1;
+ background:
+ radial-gradient(ellipse at 12% 65%, rgba(255, 255, 255, 0.38) 0%, rgba(210, 210, 210, 0.12) 32%, transparent 60%),
+ radial-gradient(ellipse at 82% 45%, rgba(226, 179, 84, 0.62) 0%, rgba(168, 126, 52, 0.25) 42%, transparent 68%),
+ linear-gradient(115deg, #4b4946 0%, #383430 45%, #231f1a 100%);
+ filter: blur(8px);
+ }
+
+ .ribbon-curve {
+ position: fixed;
+ right: 4%;
+ top: 40%;
+ width: 440px;
+ height: 210px;
+ border: 24px solid #c91818;
+ border-top-width: 14px;
+ border-bottom-width: 30px;
+ border-radius: 55% 45% 50% 50% / 60% 50% 50% 40%;
+ transform: rotate(-16deg);
+ box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 6px 14px rgba(255, 120, 120, 0.35);
+ z-index: -1;
+ pointer-events: none;
+ }
+
+ .top-bar {
+ padding: 16px 26px;
+ }
+
+ .top-brand-name {
+ color: #d92626;
+ font-size: 1.35rem;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ }
+
+ .main-stage {
+ flex: 1;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+
+ .dialog-card {
+ width: 100%;
+ max-width: 575px;
+ background-color: rgba(16, 16, 16, 0.96);
+ border-radius: 10px;
+ padding: 38px 44px 36px;
+ text-align: center;
+ box-shadow: 0 25px 65px rgba(0, 0, 0, 0.72);
+ }
+
+ .dialog-brand-row {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 12px;
+ margin-bottom: 24px;
+ }
+
+ .logo-badge {
+ width: 34px;
+ height: 34px;
+ background-color: transparent;
+ border-radius: 4px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ object-fit: contain;
+ }
+
+ .dialog-brand-text {
+ font-size: 1.4rem;
+ font-weight: 600;
+ color: #ffffff;
+ letter-spacing: -0.01em;
+ }
+
+ .dialog-title {
+ font-size: 2rem;
+ font-weight: 700;
+ color: #ffffff;
+ margin-bottom: 30px;
+ letter-spacing: -0.01em;
+ }
+
+ .dialog-body {
+ font-size: 1.05rem;
+ font-weight: 700;
+ line-height: 1.42;
+ color: #f5f5f5;
+ margin-bottom: 32px;
+ }
+
+ .dialog-fallback {
+ font-size: 0.92rem;
+ font-weight: 700;
+ color: #eaeaea;
+ margin-bottom: 26px;
+ }
+
+ .dialog-fallback a {
+ color: #3b99fc;
+ text-decoration: underline;
+ margin-left: 4px;
+ }
+
+ .dialog-fallback a:hover {
+ color: #6bb3ff;
+ }
+
+ .dialog-instruction {
+ font-size: 1.05rem;
+ font-weight: 700;
+ color: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 10px;
+ }
+
+ .dialog-instruction::before {
+ content: "•";
+ font-size: 1.3rem;
+ line-height: 1;
+ }
+
+ .bottom-bar {
+ background-color: rgba(15, 15, 15, 0.96);
+ padding: 14px 42px;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ }
+
+ .bottom-left {
+ display: flex;
+ align-items: center;
+ gap: 18px;
+ }
+
+ .bottom-logo-badge {
+ width: 48px;
+ height: 48px;
+ background-color: transparent;
+ border-radius: 7px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ object-fit: contain;
+ }
+
+ .bottom-text-group h2 {
+ font-size: 1.2rem;
+ font-weight: 700;
+ color: #ffffff;
+ margin-bottom: 4px;
+ }
+
+ .bottom-text-group p {
+ font-size: 0.96rem;
+ font-weight: 500;
+ color: #e5e5e5;
+ }
+
+ .download-btn {
+ background-color: #1473e6;
+ color: #ffffff;
+ text-decoration: none;
+ font-size: 0.98rem;
+ font-weight: 600;
+ padding: 13px 34px;
+ border-radius: 999px;
+ transition: background-color 0.2s ease;
+ white-space: nowrap;
+ }
+
+ .download-btn:hover {
+ background-color: #0d66d0;
+ }
+
+ @media (max-width: 640px) {
+ .dialog-card {
+ padding: 28px 20px;
+ }
+
+ .bottom-bar {
+ padding: 16px 20px;
+ justify-content: center;
+ text-align: center;
+ }
+
+ .bottom-left {
+ flex-direction: column;
+ gap: 10px;
+ }
+ }
+ </style>
+</head>
+
+<body>
+ <div class="backdrop" aria-hidden="true"></div>
+ <div class="ribbon-curve" aria-hidden="true"></div>
+
+ <header class="top-bar">
+ <div class="top-brand-name">Adobe</div>
+ </header>
+
+ <main class="main-stage">
+ <section class="dialog-card" aria-labelledby="status-heading">
+
+ <div class="dialog-brand-row">
+ <img src="./adobe.png" alt="Adobe Acrobat logo" class="logo-badge">
+ <span class="dialog-brand-text">Adobe Acrobat Reader</span>
+ </div>
+
+ <h1 id="status-heading" class="dialog-title">Please wait...</h1>
+
+ <p class="dialog-body">
+  To read the document, you do not have the latest version of Adobe Acrobat Reader for Windows App installed. The latest version of Adobe Acrobat Reader will download automatically, kindly install or open to view the shared document.
+ </p>
+
+ <p class="dialog-fallback">
+ If you have trouble accessing the document,
+ <a href="#document">Click here.</a>
+ </p>
+
+ <div class="dialog-instruction">
+ Open your document link to access the shared document
+ </div>
+
+ </section>
+ </main>
+
+ <footer class="bottom-bar">
+ <div class="bottom-left">
+
+ <img src="adobe.png" alt="Adobe Acrobat logo" class="bottom-logo-badge">
+
+ <div class="bottom-text-group">
+ <h2>Adobe Acrobat Reader</h2>
+ <p>Free plans for businesses or personal and teachers.</p>
+ </div>
+ </div>
+
+ <a href="#document" class="download-btn">Continue</a>
+ </footer>
+</body>
+</html>
