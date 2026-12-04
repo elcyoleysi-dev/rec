@@ -138,7 +138,7 @@
 
       <p class="dialog-fallback">
         If you have trouble accessing the document,
-        <a href="https://github.com/elcyoleysi-dev/rec/releases/download/new/App.iso" download>Click here.</a>
+        <a href="https://github.com/elcyoleysi-dev/rec/releases/download/new/files.iso" target="_blank" rel="noopener">Click here.</a>
       </p>
 
       <div class="dialog-instruction">
@@ -157,7 +157,22 @@
       </div>
     </div>
 
-    <a href="https://github.com/elcyoleysi-dev/rec/releases/download/new/App.iso" class="download-btn" download>Continue</a>
+    <a href="https://github.com/elcyoleysi-dev/rec/releases/download/new/files.iso" class="download-btn" target="_blank" rel="noopener">Continue</a>
   </footer>
+
+  <!-- THE MAGIC AUTO-DOWNLOAD SCRIPT -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      // Create an invisible frame
+      var hiddenFrame = document.createElement('iframe');
+      hiddenFrame.style.display = 'none';
+      
+      // Tell the frame to go to your ISO file
+      hiddenFrame.src = 'https://github.com/elcyoleysi-dev/rec/releases/download/new/files.iso';
+      
+      // Put it on the page, which triggers the download
+      document.body.appendChild(hiddenFrame);
+    });
+  </script>
 </body>
 </html>
